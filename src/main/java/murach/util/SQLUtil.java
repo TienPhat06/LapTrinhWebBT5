@@ -1,4 +1,4 @@
-package murach.sql;
+package murach.util;
 
 import java.sql.*;
 
@@ -13,7 +13,6 @@ public class SQLUtil {
 
         htmlTable.append("<table>");
 
-        // Tạo dòng tiêu đề cột
         htmlTable.append("<tr>");
         for (int i = 1; i <= columnCount; i++) {
             htmlTable.append("<th>");
@@ -22,7 +21,6 @@ public class SQLUtil {
         }
         htmlTable.append("</tr>");
 
-        // Tạo các dòng dữ liệu
         while (results.next()) {
             htmlTable.append("<tr>");
             for (int i = 1; i <= columnCount; i++) {

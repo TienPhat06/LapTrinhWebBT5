@@ -7,5 +7,6 @@ RUN mvn clean package -DskipTests
 FROM tomcat:10.1-jdk17
 RUN rm -rf /usr/local/tomcat/webapps/*
 COPY --from=build /app/target/*.war /usr/local/tomcat/webapps/ROOT.war
+COPY --from=build /root/.m2/repository/org/postgresql/postgresql/42.7.3/postgresql-42.7.3.jar /usr/local/tomcat/lib/
 EXPOSE 8080
 CMD ["catalina.sh", "run"]
